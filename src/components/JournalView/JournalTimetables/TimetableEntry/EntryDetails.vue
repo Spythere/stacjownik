@@ -37,18 +37,15 @@
 <script lang="ts" setup>
 import { computed, PropType, ref } from 'vue';
 import { RouteLocationRaw } from 'vue-router';
-import { useI18n } from 'vue-i18n';
 
 import { useApiStore } from '@/store/apiStore';
 import { API } from '@/typings/api';
-import StockList from '@/components/Global/StockList.vue';
 import DetailsStops from '../TimetableDetails/DetailsStops.vue';
 import DetailsSceneries from '../TimetableDetails/DetailsSceneries.vue';
 import DetailsSpecs from '../TimetableDetails/DetailsSpecs.vue';
 import DetailsStockDangers from '../TimetableDetails/DetailsStockDangers.vue';
 import DetailsStock from '../TimetableDetails/DetailsStock.vue';
 
-const i18n = useI18n();
 const apiStore = useApiStore();
 
 const props = defineProps({

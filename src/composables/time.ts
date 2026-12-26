@@ -39,8 +39,8 @@ export function dateToLocaleString(date: Date, dateOptions: Intl.DateTimeFormatO
   });
 }
 
-export function timestampToTimeString(timestamp: number) {
-  return new Date(timestamp).toLocaleTimeString('pl-PL', {
+export function timestampToTimeString(timestamp: number | string) {
+  return new Date(Number(timestamp)).toLocaleTimeString('pl-PL', {
     hour: '2-digit',
     minute: '2-digit'
   });
