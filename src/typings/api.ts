@@ -322,6 +322,9 @@ export namespace API {
       maxSpeed?: number;
       trainMaxSpeed?: number;
 
+      categoryHistory: string[];
+      numberHistory: string[];
+
       routeSceneries: string;
       checkpointArrivals: string[];
       checkpointDepartures: string[];
