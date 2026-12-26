@@ -26,34 +26,31 @@
         {{ $t(`journal.${timetable.terminated ? 'last-seen-at' : 'currently-at'}`) }}
         {{ timetable.currentSceneryName.replace(/.[a-zA-Z0-9]+.sc/, '') }}
 
-        <span v-if="timetable.currentLocation[0] || timetable.currentLocation[1]">&lpar;</span>
-
         <span v-if="timetable.currentLocation[1]">
-          {{ $t('journal.timetable-location-route') }} {{ timetable.currentLocation[1] }}
+          &bull; {{ $t('journal.timetable-location-route') }} {{ timetable.currentLocation[1] }}
         </span>
 
         <span v-else-if="timetable.currentLocation[0]">
-          {{ $t('journal.timetable-location-signal') }} {{ timetable.currentLocation[0] }}
+          &bull; {{ $t('journal.timetable-location-signal') }} {{ timetable.currentLocation[0] }}
         </span>
 
-        <span v-if="timetable.currentLocation[0] || timetable.currentLocation[1]">&rpar;</span>
+        <span v-if="timetable.currentLocation[3]">
+          &bull; {{ $t('journal.timetable-location-circuit') }} {{ timetable.currentLocation[3] }}
+        </span>
       </b>
     </span>
   </div>
 </template>
 
-<script lang="ts">
-import { PropType, defineComponent } from 'vue';
+<script lang="ts" setup>
+import { PropType } from 'vue';
 import { API } from '@/typings/api.ts';
 import ProgressBar from '@/components/Global/ProgressBar.vue';
 
-export default defineComponent({
-  components: { ProgressBar },
-  props: {
-    timetable: {
-      type: Object as PropType<API.TimetableHistory.DataShort>,
-      required: true
-    }
+const props = defineProps({
+  timetable: {
+    type: Object as PropType<API.TimetableHistory.DataShort>,
+    required: true
   }
 });
 </script>
